@@ -10,6 +10,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 The console signs in through the "Mzizi Console" app in the Nyuchi Identity team's Nyuchi Production WorkOS environment. The hosted sign-in is at `accounts.nyuchi.com`, through the Auth API domain `account-api.nyuchi.com`. Production's client ID and hostname are Workers Builds build variables kept as secrets. `.env.example` no longer carries any client ID. People who signed in before must sign up once more: WorkOS keeps users per environment.
 
+### Security — `cargo audit` clean on `Cargo.lock` (2026-12-14)
+
+- `cookie` moves from 0.18.2 to 0.18.4 (`cargo update -p cookie`), clearing
+  [RUSTSEC-2026-0594](https://rustsec.org/advisories/RUSTSEC-2026-0594) ("Private cookie nonces can
+  repeat in processes that fork", fixed in 0.18.3). 0.18.4 is the current 0.18 release; it includes
+  that fix and the 2026-12-11 prefix-parsing corrections. This is the bump Dependabot proposes in #91,
+  taken at the latest 0.18 patch.
+- `serde_json` moves from 1.0.156 to 1.0.157, clearing
+  [RUSTSEC-2026-0649](https://rustsec.org/advisories/RUSTSEC-2026-0649) and
+  [RUSTSEC-2026-0650](https://rustsec.org/advisories/RUSTSEC-2026-0650).
+- `url` moves from 2.5.8 to 2.5.9, clearing
+  [RUSTSEC-2026-0592](https://rustsec.org/advisories/RUSTSEC-2026-0592) ("Stack overflow in
+  `Url::origin()` on nested `blob:` URLs"), which the CI `audit` job reported on Dependabot pull
+  request #91. `url` 2.5.9 requires `form_urlencoded` 1.2.3, so that moves from 1.2.2 as well. No
+  crate is added. Lockfile only.
+- `cargo audit` reports no vulnerabilities again. Nothing served changes.
+
 ### Changed — staging wording removed from comments (2026-11-28)
 
 Comments in the release and Dependabot workflows no longer describe a `staging` branch; the repo is trunk-based. No behaviour changes.
