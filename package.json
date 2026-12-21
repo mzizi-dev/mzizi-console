@@ -23,11 +23,11 @@
   },
   "devDependencies": {
     "@astrojs/check": ">=0.9.12",
-    "@types/node": ">=26.6.11",
-    "astro": ">=7.4.14",
+    "@types/node": ">=26.6.12",
+    "astro": ">=7.5.1",
     "prettier-plugin-astro": ">=1.1.2",
     "typescript": "^6.0.3",
-    "vite-plus": ">=1.9.0"
+    "vite-plus": ">=1.10.0"
   },
   "dependencies": {
     "@workos-inc/authkit-js": ">=0.20.5"
