@@ -38,7 +38,14 @@
     "not_found_handling": "404-page",
   },
 
-  "observability": { "enabled": true, "head_sampling_rate": 1 },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    // Addresses can carry sign-in codes, so records keep none of their query.
+    "redact_query_string": true,
+    "traces": { "enabled": true, "head_sampling_rate": 0.1 },
+    "issues": { "enabled": true },
+  },
   // Production is app.mzizi.dev only, never workers.dev. Preview URLs are on
   // so Workers Builds' non-production branch builds give the beta a URL: a
   // push to `staging` uploads a version (never deployed) aliased

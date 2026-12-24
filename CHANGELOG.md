@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed — Cloudflare logs, traces and issues are on (2026-12-24)
+
+- The Worker's logs, traces and issues are on. A trace covers one request in
+  ten, and stored addresses keep no query, because one can carry a sign-in
+  code or an email.
+
 ### Changed — sign-in moves to Nyuchi Production (2026-12-18)
 
 The console signs in through the "Mzizi Console" app in the Nyuchi Identity team's Nyuchi Production WorkOS environment. The hosted sign-in is at `accounts.nyuchi.com`, through the Auth API domain `account-api.nyuchi.com`. Production's client ID and hostname are Workers Builds build variables kept as secrets. `.env.example` no longer carries any client ID. People who signed in before must sign up once more: WorkOS keeps users per environment.
