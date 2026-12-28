@@ -78,41 +78,41 @@ const here = Astro.url.pathname.replace(/\.html$/, "") || "/";
   </head>
   <body>
     <nav class="console-nav" aria-label="Console">
-      {
-        nav.map((item) => (
-          <a
-            href={item.href}
-            aria-current={here === item.href ? "page" : undefined}
-          >
-            {item.label}
-          </a>
-        ))
-      }
+      {nav.map((item) => (
+        <a
+          href={item.href}
+          aria-current={here === item.href ? "page" : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
       <span class="console-auth">
         <span data-gate="in" id="auth-identity"></span>
-        <button data-gate="in" id="auth-signout" type="button">Sign out</button>
-        <button data-gate="out" id="auth-signin" type="button">Sign in</button>
+        <button data-gate="in" id="auth-signout" type="button">
+          Sign out
+        </button>
+        <button data-gate="out" id="auth-signin" type="button">
+          Sign in
+        </button>
       </span>
     </nav>
     <main>
       <h1>{title}</h1>
       {lede && <p class="lede">{lede}</p>}
-      {
-        gated ? (
-          <>
-            <div data-gate="in">
-              <slot />
-            </div>
-            <div data-gate="out">
-              <p class="state" id="auth-message">
-                Sign in to use the console.
-              </p>
-            </div>
-          </>
-        ) : (
-          <slot />
-        )
-      }
+      {gated ? (
+        <>
+          <div data-gate="in">
+            <slot />
+          </div>
+          <div data-gate="out">
+            <p class="state" id="auth-message">
+              Sign in to use the console.
+            </p>
+          </div>
+        </>
+      ) : (
+        <slot />
+      )}
     </main>
     <noscript>
       <p class="state">
