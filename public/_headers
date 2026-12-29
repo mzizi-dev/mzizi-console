@@ -1,0 +1,16 @@
+# Response headers applied by the Cloudflare Workers static-asset server.
+#
+# Astro copies public/ into dist/ verbatim, and Workers Static Assets reads
+# _headers from the root of the assets directory. mzizi-site carries the same
+# file for mzizi.dev; this one is stricter about framing, because people sign
+# in here and nothing embeds the console.
+#
+# The Content-Security-Policy says nothing about scripts yet: that needs a hash
+# for each inline script and is tracked in mzizi-dev/mzizi-site#218.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Content-Security-Policy: base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'
