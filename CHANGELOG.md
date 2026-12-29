@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Security — page headers, two old packages gone, and dependency checks (2026-12-29)
+
+Refs #31.
+
+- **Added, every page:** `Strict-Transport-Security`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy` and `Content-Security-Policy` headers. The console sent none of them, so another site could have shown it in a frame and tricked someone into clicking. Nothing looks or works differently.
+- **Fixed:** the build no longer uses versions of `domutils` and `css-what` with known flaws, two of them high. They only ran while the console was built.
+- **Added:** a pull request can no longer add a package with a known high or critical flaw (`dependencies / new dependencies`).
+- **Added:** security checks at commit time: `.pre-commit-config.yaml` calls the hooks that all Mzizi repos share. `pre-commit install` turns them on in a clone. They stop a secret or a new Semgrep finding before it is committed.
+
 ### Changed — Cloudflare logs, traces and issues are on (2026-12-24)
 
 - The Worker's logs, traces and issues are on. A trace covers one request in
